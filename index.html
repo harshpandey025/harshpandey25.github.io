@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Years Unspoken – Student Support Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Pinyon+Script&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#722f37;--wine-d:#4a1620;--black:#0e0b0c;--cream:#f3ead9;--white:#fffdf8;--ink:#1c1416;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--cream);font-family:'Inter',system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+main{position:relative;z-index:1}
+section{padding:11vh 7vw}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.script{font-family:'Pinyon Script','Snell Roundhand',cursive;font-size:clamp(2rem,5vw,3.4rem);margin:0;color:var(--cream)}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;margin:.2em 0}
+h1{font-size:clamp(2.8rem,9vw,6.5rem);line-height:1;letter-spacing:-.02em}h1 em{color:#c4505e}
+h2{font-size:clamp(2rem,5vw,3.4rem)}
+.lead{max-width:38rem;font-size:1.05rem;line-height:1.7;opacity:.88}
+.btn{display:inline-block;padding:.8rem 1.6rem;border:1px solid currentColor;color:inherit;background:transparent;border-radius:99px;cursor:pointer;font:inherit;letter-spacing:.06em;text-decoration:none;transition:.35s}
+.btn:hover,.btn.on{background:var(--wine);border-color:var(--wine);color:var(--cream);transform:translateY(-2px)}
+.reveal{opacity:0;transform:translateY(50px) rotateX(15deg);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+.cream{background:linear-gradient(var(--cream),var(--white));color:var(--ink)}.cream .script{color:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;perspective:1000px;margin-top:2rem}
+.card{background:var(--wine-d);border:1px solid #7a3a44;border-radius:18px;padding:1.4rem;transition:transform .2s;box-shadow:0 18px 36px #0007;color:var(--cream)}
+.card b{font-family:'Playfair Display',serif;font-size:2.6rem;color:#e6b8bd;display:block;line-height:1.1}
+.card p{font-size:.92rem;line-height:1.5;margin:.4rem 0 0}
+.src{font-size:.78rem;opacity:.7;margin-top:1.4rem;max-width:46rem;line-height:1.6}.src a{color:inherit}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0}
+.tabs .btn{color:var(--wine)}.tabs .btn.on{color:var(--cream)}
+.panel{display:none;max-width:44rem}.panel.on{display:block;animation:in .6s}
+@keyframes in{from{opacity:0;transform:translateY(20px) rotateX(10deg)}to{opacity:1;transform:none}}
+input,select{font:inherit;padding:.7rem .9rem;border:1px solid #b9a98c;border-radius:12px;background:var(--white);color:var(--ink);max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0;align-items:center}
+.moods button{font-size:1.7rem;background:var(--white);border:1px solid #b9a98c;border-radius:14px;padding:.4rem .7rem;cursor:pointer;transition:.3s}
+.moods button.on,.moods button:hover{background:var(--wine);transform:scale(1.15) rotate(-4deg)}
+ul.l{list-style:none;padding:0;margin:1rem 0}
+ul.l li{display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem;margin-bottom:.6rem;background:#fff;border:1px solid #e2d6bf;border-radius:12px}
+ul.l li span{flex:1}ul.l li.done span{text-decoration:line-through;opacity:.5}
+.x{background:none;border:0;color:var(--wine);cursor:pointer;font-size:1.1rem}
+.tag{font-size:.75rem;padding:.2rem .6rem;border-radius:99px;background:var(--cream)}.tag.late{background:var(--wine);color:#fff}
+.track{height:12px;background:#e2d6bf;border-radius:9px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--wine-d),var(--wine));transition:width 1s}
+#timer{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,14vw,6rem);margin:.5rem 0}
+.msg{margin:1rem 0;padding:1rem 1.2rem;border-left:4px solid var(--wine);background:#fff;border-radius:0 12px 12px 0;line-height:1.6}
+svg.ch{width:100%;max-width:30rem;height:150px;margin-top:1rem}
+.help{background:var(--wine-d)}.help a.big{display:block;font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);color:#f3c9ce;text-decoration:none;margin:.5rem 0}
+.plan{max-width:40rem}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.8rem 7vw;background:linear-gradient(#0e0b0ccc,transparent)}
+nav a{color:var(--cream);text-decoration:none;margin-left:1rem;font-size:.8rem;letter-spacing:.1em}nav .script{font-size:1.6rem}
+footer{position:relative;z-index:1;text-align:center;padding:3rem 1rem;font-size:.8rem;opacity:.6}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<canvas id="bg"></canvas>
+<nav><span class="script">Years Unspoken</span><div><a href="#data">DATA</a><a href="#tools">TOOLKIT</a><a href="#help">HELP</a></div></nav>
+<main>
+<section class="hero">
+  <p class="script reveal">for every student who carried it alone</p>
+  <h1 class="reveal">Years of <em>silent</em><br>struggle.</h1>
+  <p class="lead reveal">Study pressure, money worries, loneliness and career fear pile up quietly across the years. Below is real national data, and a working toolkit to check in with yourself, plan your work and track your spending. Everything is saved privately on your own device.</p>
+  <div class="reveal"><a class="btn" href="#tools">Open the toolkit</a></div>
+</section>
+
+<section id="data">
+  <p class="script reveal">what the data says</p>
+  <h2 class="reveal">India's students, in numbers</h2>
+  <div class="grid">
+    <div class="card reveal"><b>~9%</b><p>of surveyed higher-education students reported suicidal thoughts.</p></div>
+    <div class="card reveal"><b>15%</b><p>experienced prolonged psychological distress.</p></div>
+    <div class="card reveal"><b>34%</b><p>felt like an outsider on campus, to varying degrees.</p></div>
+    <div class="card reveal"><b>39%</b><p>worried that their education may not lead to stable work.</p></div>
+    <div class="card reveal"><b>65%</b><p>of institutions surveyed had no access to mental health service providers.</p></div>
+    <div class="card reveal"><b>94%</b><p>of students in a 30-college survey had never used mental health first-aid resources.</p></div>
+  </div>
+  <p class="src">Sources: the first four figures and the 65% figure are from the Supreme Court-appointed National Task Force interim survey (reported by <a href="https://www.deccanherald.com/amp/story/education/about-9-hei-students-have-suicidal-thoughts-15-experience-prolonged-distress-sc-appointed-task-force-survey-4163843" target="_blank" rel="noopener">Deccan Herald</a> and <a href="https://www.business-standard.com/india-news/39-students-worry-about-stable-jobs-sc-appointed-task-force-finds-126061500743_1.html" target="_blank" rel="noopener">Business Standard</a>). The 94% figure is from an Mpower survey of 2,800 students (<a href="https://deccanchronicle.com/nation/over-67-of-youth-are-facing-mental-health-issues-new-survey-1822942" target="_blank" rel="noopener">Deccan Chronicle</a>). These are survey findings, not census counts. Verify against the primary reports for your project.</p>
+</section>
+
+<section id="tools" class="cream">
+  <p class="script reveal">your toolkit</p>
+  <h2 class="reveal">Start small, today</h2>
+  <div class="tabs" id="tabs">
+    <button class="btn on" data-p="checkin">Daily check-in</button>
+    <button class="btn" data-p="planner">Study planner</button>
+    <button class="btn" data-p="focus">Focus timer</button>
+    <button class="btn" data-p="budget">Budget</button>
+    <button class="btn" data-p="steps">Step-by-step help</button>
+  </div>
+
+  <div class="panel on" id="checkin">
+    <h3>How are you today?</h3>
+    <div class="row moods" id="moods"></div>
+    <div class="row"><label>Sleep (hours) <input id="sleep" type="number" min="0" max="16" step=".5" value="7" style="width:6rem"></label>
+    <button class="btn" id="saveCk">Save today</button></div>
+    <div class="msg" id="ckmsg">Pick a face and save. Over time you will see your pattern.</div>
+    <svg class="ch" id="chart" viewBox="0 0 300 150"></svg>
+  </div>
+
+  <div class="panel" id="planner">
+    <h3>Tasks &amp; deadlines</h3>
+    <div class="row"><input id="tt" placeholder="Assignment, exam, project…" style="flex:1;min-width:12rem"><input id="td" type="date"><button class="btn" id="addT">Add</button></div>
+    <ul class="l" id="tl"></ul>
+  </div>
+
+  <div class="panel" id="focus">
+    <h3>Focus timer</h3>
+    <div id="timer">25:00</div>
+    <div class="row"><button class="btn" id="fS">Start</button><button class="btn" id="fR">Reset</button>
+    <select id="fM"><option value="25">25 min focus</option><option value="50">50 min deep work</option><option value="5">5 min break</option></select></div>
+    <p id="fC" class="lead"></p>
+  </div>
+
+  <div class="panel" id="budget">
+    <h3>Monthly budget</h3>
+    <div class="row"><label>Money available this month ₹ <input id="bm" type="number" min="0" style="width:8rem"></label></div>
+    <div class="row"><input id="bl" placeholder="Spent on…" style="flex:1;min-width:10rem"><input id="ba" type="number" min="0" placeholder="₹" style="width:7rem"><button class="btn" id="addB">Add</button></div>
+    <div class="track"><div class="fill" id="bf"></div></div>
+    <p id="bs" class="lead"></p>
+    <ul class="l" id="bll"></ul>
+  </div>
+
+  <div class="panel" id="steps">
+    <h3>What weighs on you most?</h3>
+    <div class="tabs" id="chips"></div>
+    <div class="track"><div class="fill" id="pbar"></div></div>
+    <ul class="l" id="pl"></ul>
+  </div>
+</section>
+
+<section id="help" class="help">
+  <p class="script reveal">you are not alone</p>
+  <h2 class="reveal">If it feels too heavy</h2>
+  <p class="lead">Talking to someone is a strength, not a failure. In India, Tele-MANAS is a free government mental health helpline, open 24 hours.</p>
+  <a class="big" href="tel:14416">14416</a>
+  <a class="big" href="tel:18008914416" style="font-size:1.6rem">1800-891-4416</a>
+  <p class="lead">If you or a friend may be in immediate danger, call <a href="tel:112" style="color:#f3c9ce">112</a> or go to the nearest hospital, and stay with someone you trust. Also ask your college for its counsellor or student welfare cell.</p>
+</section>
+</main>
+<footer>College project · your data stays on this device · red wine, black &amp; cream</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* storage */
+const S={get(k,d){try{const v=localStorage.getItem('yu_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('yu_'+k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10);
+/* 3D */
+const cv=$('bg'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0e0b0c,8,28);const cam=new THREE.PerspectiveCamera(55,1,.1,60);
+sc.add(new THREE.AmbientLight(0xffffff,.5));const p1=new THREE.PointLight(0xc4505e,2,40);p1.position.set(6,5,8);sc.add(p1);
+const p2=new THREE.PointLight(0xf3ead9,1,40);p2.position.set(-6,-4,6);sc.add(p2);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(2,1),new THREE.MeshStandardMaterial({color:0x722f37,metalness:.6,roughness:.3,flatShading:true}));
+const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.6,1),new THREE.MeshBasicMaterial({color:0xf3ead9,wireframe:true,transparent:true,opacity:.25}));
+sc.add(core,wire);const bk=new THREE.Group();sc.add(bk);const g=new THREE.BoxGeometry(.9,.12,.65);
+for(let i=0;i<70;i++){const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:i%3?0xf3ead9:0x722f37,roughness:.5}));m.userData={a:i*.55,r:4+(i%7)*.55,s:.2+Math.random()*.5};bk.add(m)}
+let mx=0,my=0,sp=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const ck=new THREE.Clock();(function tick(){const t=ck.getElapsedTime(),mxs=document.body.scrollHeight-innerHeight||1;sp+=(scrollY/mxs-sp)*.05;
+core.rotation.set(t*.2+sp*6,t*.3,0);core.scale.setScalar(1+Math.sin(t*1.5)*.06+sp*.5);wire.rotation.set(-t*.15,t*.2+sp*4,0);
+bk.children.forEach((b,i)=>{const u=b.userData,a=u.a+t*u.s*.3+sp*8,r=u.r*(1+sp*.6);b.position.set(Math.cos(a)*r,(i-35)*.2*(1-sp*.5)+Math.sin(t+i)*.3,Math.sin(a)*r);b.rotation.x+=.004;b.rotation.y+=.006});
+cam.position.x+=(mx*3-cam.position.x)*.05;cam.position.y+=(-my*2-sp*4-cam.position.y)*.05;cam.position.z=11-sp*3;cam.lookAt(0,-sp*3,0);R.render(sc,cam);requestAnimationFrame(tick)})();
+/* reveal + tilt */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*16}deg) translateZ(14px)`};c.onpointerleave=()=>c.style.transform=''});
+/* tabs */
+$('tabs').onclick=e=>{const p=e.target.dataset.p;if(!p)return;document.querySelectorAll('#tabs .btn').forEach(b=>b.classList.toggle('on',b===e.target));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id===p))};
+const mk=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+/* check-in */
+const faces=['😞','😕','😐','🙂','😄'];let pick=0;
+faces.forEach((f,i)=>{const b=mk('button',f);b.onclick=()=>{pick=i+1;[...$('moods').children].forEach(x=>x.classList.toggle('on',x===b))};$('moods').appendChild(b)});
+function drawChart(){const d=S.get('ck',[]).slice(-7),s=$('chart');s.innerHTML='';if(!d.length)return;
+d.forEach((x,i)=>{const h=x.m*24,xx=10+i*42;s.insertAdjacentHTML('beforeend',`<rect x="${xx}" y="${130-h}" width="30" height="${h}" rx="6" fill="#722f37" opacity="${.45+x.m*.11}"/><text x="${xx+15}" y="145" font-size="9" text-anchor="middle" fill="#1c1416">${x.d.slice(5)}</text>`)})}
+function advice(d){const l=d.slice(-3);let m='Saved. Small checks add up.';
+if(l.length==3&&l.every(x=>x.m<=2))m='Your mood has been low for 3 days in a row. Please talk to a friend, family member or your college counsellor. Tele-MANAS (14416) is free and open 24 hours.';
+else if(d.at(-1).m<=2)m='Low days happen. Be kind to yourself today: eat properly, take a short walk, message one person. If it stays heavy, see the Help section.';
+else if(d.at(-1).s<6)m='You slept under 6 hours. Protect sleep tonight, as it affects memory and mood more than an extra late study hour.';
+$('ckmsg').textContent=m}
+$('saveCk').onclick=()=>{if(!pick){$('ckmsg').textContent='Please pick a face first.';return}
+const d=S.get('ck',[]).filter(x=>x.d!==today());d.push({d:today(),m:pick,s:+$('sleep').value||0});S.set('ck',d);drawChart();advice(d)};drawChart();
+/* planner */
+function rT(){const t=S.get('tasks',[]).sort((a,b)=>(a.done-b.done)||((a.due||'9')>(b.due||'9')?1:-1)),ul=$('tl');ul.innerHTML='';
+t.forEach(x=>{const li=mk('li',null,x.done?'done':''),cb=mk('input');cb.type='checkbox';cb.checked=x.done;cb.onchange=()=>{x.done=cb.checked;S.set('tasks',t);rT()};
+const days=x.due?Math.ceil((new Date(x.due)-new Date(today()))/864e5):null;
+const tag=mk('span',days==null?'no date':days<0?'overdue':days==0?'today':days+'d left','tag'+(days!=null&&days<=0&&!x.done?' late':''));
+const del=mk('button','✕','x');del.onclick=()=>{S.set('tasks',t.filter(y=>y!==x));rT()};
+li.append(cb,mk('span',x.t),tag,del);ul.appendChild(li)})}
+$('addT').onclick=()=>{const v=$('tt').value.trim();if(!v)return;const t=S.get('tasks',[]);t.push({t:v,due:$('td').value,done:false});S.set('tasks',t);$('tt').value='';rT()};rT();
+/* focus timer */
+let end=0,iv=null,left=25*60;const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function fc(){const n=S.get('focus',{d:today(),n:0});$('fC').textContent=(n.d===today()?n.n:0)+' focus session(s) completed today.'}
+$('fM').onchange=()=>{left=$('fM').value*60;$('timer').textContent=fmt(left)};
+$('fS').onclick=()=>{if(iv){clearInterval(iv);iv=null;$('fS').textContent='Start';left=Math.max(0,Math.round((end-Date.now())/1000));return}
+end=Date.now()+left*1000;$('fS').textContent='Pause';iv=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));$('timer').textContent=fmt(left);
+if(left<=0){clearInterval(iv);iv=null;$('fS').textContent='Start';if($('fM').value>5){const n=S.get('focus',{d:today(),n:0});if(n.d!==today()){n.d=today();n.n=0}n.n++;S.set('focus',n);fc()}left=$('fM').value*60;$('timer').textContent='Done! Take a break.'}},500)};
+$('fR').onclick=()=>{clearInterval(iv);iv=null;$('fS').textContent='Start';left=$('fM').value*60;$('timer').textContent=fmt(left)};fc();
+/* budget */
+function rB(){const b=S.get('bud',{m:0,e:[]});$('bm').value=b.m||'';const tot=b.e.reduce((a,x)=>a+x.a,0);
+$('bf').style.width=b.m?Math.min(100,tot/b.m*100)+'%':'0';
+$('bs').textContent=b.m?`Spent ₹${tot} of ₹${b.m}. ${b.m-tot>=0?'Left: ₹'+(b.m-tot):'Over budget by ₹'+(tot-b.m)}.`:'Enter your monthly money to begin.';
+const ul=$('bll');ul.innerHTML='';b.e.forEach(x=>{const li=mk('li'),d=mk('button','✕','x');d.onclick=()=>{b.e=b.e.filter(y=>y!==x);S.set('bud',b);rB()};li.append(mk('span',x.l),mk('span','₹'+x.a),d);ul.appendChild(li)})}
+$('bm').onchange=()=>{const b=S.get('bud',{m:0,e:[]});b.m=+$('bm').value||0;S.set('bud',b);rB()};
+$('addB').onclick=()=>{const l=$('bl').value.trim(),a=+$('ba').value;if(!l||!(a>0))return;const b=S.get('bud',{m:0,e:[]});b.e.push({l,a});S.set('bud',b);$('bl').value=$('ba').value='';rB()};rB();
+/* step plans */
+const P={'Exam stress':['List every subject with its exam date','Split each subject into 25-minute blocks (use the Focus timer)','Get 7 hours of sleep before exam days','Ask a senior for previous question papers','Meet one teacher about your weakest topic'],
+'Money worries':['Add your monthly money in the Budget tab','Log every expense for one week','Check scholarships at scholarships.gov.in','Ask the college office about fee instalments','Tell one trusted person about the pressure'],
+'Career fear':['Write 3 roles you could enjoy','Pick one skill and practise 30 minutes daily','Build one small project and share it online','Have a senior review your résumé','Apply to one internship this week'],
+'Loneliness':['Message one classmate today','Join one club or study group','Schedule a weekly call with family or a friend','Walk outside for 15 minutes','Visit the college counsellor. It is normal and confidential']};
+let cur=S.get('cur','Exam stress');
+function rP(){const done=S.get('st_'+cur,[]);[...$('chips').children].forEach(c=>c.classList.toggle('on',c.textContent===cur));const ul=$('pl');ul.innerHTML='';
+P[cur].forEach((t,i)=>{const li=mk('li',null,done.includes(i)?'done':''),cb=mk('input');cb.type='checkbox';cb.checked=done.includes(i);
+cb.onchange=()=>{const d=S.get('st_'+cur,[]).filter(x=>x!==i);if(cb.checked)d.push(i);S.set('st_'+cur,d);rP()};li.append(cb,mk('span',t));ul.appendChild(li)});
+$('pbar').style.width=done.length/P[cur].length*100+'%'}
+Object.keys(P).forEach(k=>{const b=mk('button',k,'btn');b.onclick=()=>{cur=k;S.set('cur',k);rP()};$('chips').appendChild(b)});rP();
+</script></body></html>
